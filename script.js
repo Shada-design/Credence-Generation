@@ -259,11 +259,14 @@ document.querySelectorAll('#kegiatan~.sec, #falsafah~.sec').forEach((sec, i, all
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 5000); }
 
 (function loader() {
-  const L = $('#loader'); let ok = 0; document.body.style.overflow = 'hidden';
-  const done = () => { if (ok++) return; L.classList.add('out'); document.body.style.overflow = ''; setTimeout(() => L.remove(), 900); toast('Ketuk di mana saja untuk memutar musik ♪'); };
-  const go = () => setTimeout(done, Math.max(0, 3600 - performance.now()));   // minimal 3,6 dtk
-  document.readyState === 'complete' ? go() : addEventListener('load', go);
-  setTimeout(done, 5000);                                                    // maksimal 5 dtk
+  const L = $('#loader'), pct = $('#load-percent'); let finished = false; document.body.style.overflow = 'hidden';
+  const start = performance.now(), duration = 3900;
+  const progress = () => { if (finished) return; const p = Math.min(99, Math.round(((performance.now() - start) / duration) * 100)); if (pct) pct.textContent = p + '%'; requestAnimationFrame(progress); };
+  requestAnimationFrame(progress);
+  const done = () => { if (finished) return; finished = true; if (pct) pct.textContent = '100%'; L.classList.add('out'); document.body.style.overflow = ''; setTimeout(() => L.remove(), 950); toast('Tsiqah siap memandu perjalananmu. Musik ambient dapat diaktifkan melalui tombol musik.'); };
+  const go = () => setTimeout(done, Math.max(0, duration - (performance.now() - start)));
+  document.readyState === 'complete' ? go() : addEventListener('load', go, {once:true});
+  setTimeout(done, 6500);
 })();
 
 /* Musik instrumental: berkas assets/musik.mp3 bila ada, jika tidak sintesis ambient lewat Web Audio */
@@ -284,7 +287,7 @@ const Musik = (() => {
     if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value = 0;
       const lp = ctx.createBiquadFilter(); lp.frequency.value = 2200; const dl = ctx.createDelay(1), fb = ctx.createGain(); dl.delayTime.value = .45; fb.gain.value = .4;
       dl.connect(fb); fb.connect(dl); master.connect(lp); master.connect(dl); dl.connect(lp); lp.connect(ctx.destination); }
-    ctx.resume(); next = ctx.currentTime + .1; master.gain.cancelScheduledValues(0); master.gain.setTargetAtTime(.6, ctx.currentTime, 1.2);
+    ctx.resume(); next = ctx.currentTime + .1; master.gain.cancelScheduledValues(0); master.gain.setTargetAtTime(.34, ctx.currentTime, 2.4);
     clearInterval(timer); timer = setInterval(sched, 250);
   };
   const ui = () => $('#music').classList.toggle('on', on);
@@ -294,9 +297,13 @@ const Musik = (() => {
     toggle() { touched = true; on ? this.stop() : this.start(); }, get touched() { return touched; }
   };
 })();
-$('#music').onclick = () => Musik.toggle();
-const awal = e => { if (e.target.closest && e.target.closest('#music')) return; removeEventListener('pointerdown', awal); removeEventListener('keydown', awal); if (!Musik.touched) Musik.start(); };
-addEventListener('pointerdown', awal); addEventListener('keydown', awal);
+$('#music').onclick = () => {
+  Musik.toggle();
+  const b = $('#music'), playing = b.classList.contains('on');
+  b.setAttribute('aria-label', playing ? 'Jeda musik ambient' : 'Putar musik ambient yang menenangkan');
+  b.title = playing ? 'Jeda musik ambient' : 'Putar musik ambient';
+  toast(playing ? 'Musik ambient diputar' : 'Musik ambient dijeda');
+};
 
 (function bintang() {
   const c = $('#stars'), x = c.getContext('2d'); let w, h, S;
