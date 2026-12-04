@@ -232,3 +232,16 @@ a.go:hover{background:var(--led);color:var(--bg)}.go.off{opacity:.4;border-style
 .tsiqah-global button:focus-visible{outline:2px solid #9cc2ff;outline-offset:4px}
 @media(max-width:600px){.tsiqah-global{right:10px;bottom:10px;gap:6px}.tsiqah-global-bubble{max-width:205px;padding:8px 10px}.tsiqah-global-bubble p{font-size:.76rem}.tsiqah-global button{width:52px;height:58px;border-radius:19px 19px 7px 19px}.tsiqah-global button svg{width:43px;height:48px}}
 @media(prefers-reduced-motion:reduce){.tsiqah-global button{animation:none!important}}
+
+/* Star destinations replace decorative planet spheres */
+.planet-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.star-stop{display:flex;align-items:center;gap:12px;min-height:74px;padding:12px 15px;text-align:left;border:1px solid rgba(100,157,241,.23);border-radius:14px;background:rgba(4,14,34,.72);color:#eaf1ff;backdrop-filter:blur(12px);cursor:pointer;transition:transform .25s,border-color .25s,background .25s}
+.star-stop:hover,.star-stop:focus-visible{transform:translateY(-4px);border-color:#8cc8ff;background:rgba(12,35,74,.92);box-shadow:0 0 24px rgba(67,151,255,.13)}
+.star-dot{width:30px;height:30px;flex:none;display:grid;place-items:center;color:#dff4ff;font-size:24px;text-shadow:0 0 7px #fff,0 0 18px #64b5ff,0 0 30px #237dff;animation:starTwinkle 2.8s ease-in-out infinite}
+.star-stop:nth-child(3n) .star-dot{animation-delay:.8s}.star-stop:nth-child(3n + 1) .star-dot{animation-delay:1.5s}
+.star-stop strong{display:block;font:.66rem var(--serif);letter-spacing:.08em}
+.star-stop small{display:block;color:#90a9ce;font-size:.82rem;line-height:1.2;margin-top:3px}
+@keyframes starTwinkle{0%,100%{opacity:.7;transform:scale(.88) rotate(0)}50%{opacity:1;transform:scale(1.14) rotate(20deg)}}
+@media(max-width:720px){.planet-list{grid-template-columns:repeat(2,minmax(0,1fr))}.star-stop{min-height:64px;padding:9px}.star-stop strong{font-size:.56rem}.star-stop small{font-size:.72rem}}
+@media(max-width:420px){.star-dot{width:23px;font-size:20px}}
+@media(prefers-reduced-motion:reduce){.star-dot{animation:none!important}}
