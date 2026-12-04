@@ -131,14 +131,15 @@ const updateJourney=()=>{
  camera.position.x=Math.sin(scrollP*Math.PI*3)*.8;
  camera.lookAt(Math.sin(scrollP*Math.PI*2)*.35,0,camera.position.z-18);
  const n=Math.min(planetSpecs.length-1,Math.floor(scrollP*planetSpecs.length));
- if(n!==activePlanet){activePlanet=n;lineEl.textContent=lines[n]||lines[0];sectorEl.textContent=String(n+1).padStart(2,'0');}
+ if(n!==activePlanet){activePlanet=n;const eventName=(events[n]&&events[n].n)||planetSpecs[n].name;lineEl.textContent='Di hadapanmu: '+eventName+'. '+(lines[n]||lines[0]);sectorEl.textContent=String(n+1).padStart(2,'0');}
  progressEl.textContent=String(Math.round(scrollP*100)).padStart(2,'0');
 };
 const clock=new THREE.Clock();
 const resize=()=>{const w=section.clientWidth,h=section.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
 window.addEventListener('resize',resize);
 window.addEventListener('scroll',updateJourney,{passive:true});
-canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointerX=(e.clientX-r.left)/r.width-.5;pointerY=(e.clientY-r.top)/r.height-.5;});
+canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointerX=(e.clientX-r.left)/r.width-.5;pointerY=(e.clientY-r.top)/r.height-.5;pointer.set(pointerX*2,-pointerY*2);raycaster.setFromCamera(pointer,camera);canvas.style.cursor=raycaster.intersectObjects(planetMeshes,true).length?'pointer':'grab';});
+canvas.addEventListener('pointerleave',()=>{canvas.style.cursor='default';});
 canvas.addEventListener('click',e=>{
  const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;
  raycaster.setFromCamera(pointer,camera);
