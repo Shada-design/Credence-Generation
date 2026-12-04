@@ -43,33 +43,60 @@ const dust = new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0x4b8fff,s
 scene.add(dust);
 
 const world = new THREE.Group(); scene.add(world);
-const planetSpecs = [
-  {name:'Fathul Kutub',color:0x3c8be8,desc:'Menyelami khazanah keilmuan dan turats.'},
-  {name:'Ujian Gelombang 1',color:0x8b9eff,desc:'Menguji kesiapan dan ketekunan akademik.'},
-  {name:'Khitobah Imamah',color:0x5bc7ff,desc:'Melatih kepemimpinan dan komunikasi.'},
-  {name:'Taftis Kutub',color:0x91a9d9,desc:'Menjaga ketelitian dalam tradisi keilmuan.'},
-  {name:'Amaliyah Tadris',color:0x428dff,desc:'Mengamalkan ilmu melalui praktik mengajar.'},
-  {name:'Ujian Lisan',color:0x75a7ed,desc:'Mengukur pemahaman dan komunikasi lisan.'},
-  {name:'Ujian Gelombang 2',color:0x6b7be9,desc:'Evaluasi menyeluruh materi KMI.'},
-  {name:'Rihlah Iqtishadiyah',color:0x39b8d9,desc:'Menjelajahi inovasi, teknologi, dan ekonomi.'},
-  {name:'Yudisium Kelulusan',color:0xa6baff,desc:'Penetapan hasil akhir pendidikan.'},
-  {name:'Pembekalan Pengabdian',color:0x3987e9,desc:'Bersiap menjalankan amanah.'},
-  {name:'Haflatu Takhrij',color:0x79caff,desc:'Merayakan perjuangan dan awal pengabdian.'}
+const starSpecs = [
+  {name:'Fathul Kutub',color:0x9acbff,desc:'Menyelami khazanah keilmuan dan turats.'},
+  {name:'Ujian Gelombang 1',color:0xb8caff,desc:'Menguji kesiapan dan ketekunan akademik.'},
+  {name:'Khitobah Imamah',color:0x8edfff,desc:'Melatih kepemimpinan dan komunikasi.'},
+  {name:'Taftis Kutub',color:0xc1d8ff,desc:'Menjaga ketelitian dalam tradisi keilmuan.'},
+  {name:'Amaliyah Tadris',color:0x79baff,desc:'Mengamalkan ilmu melalui praktik mengajar.'},
+  {name:'Ujian Lisan',color:0xa8caff,desc:'Mengukur pemahaman dan komunikasi lisan.'},
+  {name:'Ujian Gelombang 2',color:0x91a8ff,desc:'Evaluasi menyeluruh materi KMI.'},
+  {name:'Rihlah Iqtishadiyah',color:0x8de5ff,desc:'Menjelajahi inovasi, teknologi, dan ekonomi.'},
+  {name:'Yudisium Kelulusan',color:0xd2e5ff,desc:'Penetapan hasil akhir pendidikan.'},
+  {name:'Pembekalan Pengabdian',color:0x8dbbff,desc:'Bersiap menjalankan amanah.'},
+  {name:'Haflatu Takhrij',color:0xc2dcff,desc:'Merayakan perjuangan dan awal pengabdian.'}
 ];
-const planetMeshes = [];
-const sphere = new THREE.SphereGeometry(1,40,32);
-const makePlanet=(spec,i)=>{
+const starMeshes = [];
+const glowCanvas=document.createElement('canvas');glowCanvas.width=128;glowCanvas.height=128;
+const glowCtx=glowCanvas.getContext('2d');
+const glowGradient=glowCtx.createRadialGradient(64,64,1,64,64,63);
+glowGradient.addColorStop(0,'rgba(255,255,255,1)');
+glowGradient.addColorStop(.12,'rgba(170,220,255,.9)');
+glowGradient.addColorStop(.32,'rgba(75,155,255,.32)');
+glowGradient.addColorStop(1,'rgba(35,110,255,0)');
+glowCtx.fillStyle=glowGradient;glowCtx.fillRect(0,0,128,128);
+const glowTexture=new THREE.CanvasTexture(glowCanvas);
+const starCoreGeo=new THREE.SphereGeometry(.075,16,12);
+const makeStar=(spec,i)=>{
   const g=new THREE.Group();
-  const mat=new THREE.MeshStandardMaterial({color:spec.color,roughness:.72,metalness:.24,emissive:spec.color,emissiveIntensity:.11});
-  const core=new THREE.Mesh(sphere,mat); core.scale.setScalar(.78+(i%3)*.12); g.add(core);
-  const cloud=new THREE.Mesh(new THREE.SphereGeometry(1.012,32,24),new THREE.MeshBasicMaterial({color:0x8fcaff,transparent:true,opacity:.075,side:THREE.BackSide})); cloud.scale.copy(core.scale).multiplyScalar(1.14);g.add(cloud);
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.14,.018,8,100),new THREE.MeshBasicMaterial({color:0x9ccaff,transparent:true,opacity:.62}));ring.rotation.x=1.18+(i%3)*.18;ring.rotation.y=.22;ring.scale.set(1.45,.7,1);g.add(ring);
-  const moon=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),new THREE.MeshStandardMaterial({color:0xd9eaff,emissive:0x285d9e,emissiveIntensity:.4}));moon.position.set(1.28,.52,.12);g.add(moon);
-  const halo=new THREE.PointLight(spec.color,3.4,5);halo.position.set(0,0,0);g.add(halo);
+  const core=new THREE.Mesh(starCoreGeo,new THREE.MeshBasicMaterial({color:0xffffff}));
+  g.add(core);
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture,color:spec.color,transparent:true,opacity:.92,depthWrite:false,blending:THREE.AdditiveBlending}));
+  glow.scale.set(1.35,1.35,1);g.add(glow);
+  const flareMat=new THREE.LineBasicMaterial({color:spec.color,transparent:true,opacity:.68});
+  const flareGeo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-.48,0,0),new THREE.Vector3(.48,0,0),new THREE.Vector3(0,0,0),new THREE.Vector3(0,-.48,0),new THREE.Vector3(0,.48,0)]);
+  const flare=new THREE.LineSegments(flareGeo,flareMat);g.add(flare);
   const z=-7-i*4.65, x=(i%2===0?-1:1)*(1.8+(i%3)*.75), y=Math.sin(i*1.7)*1.25;
-  g.position.set(x,y,z);g.userData={index:i,ring,core};world.add(g);planetMeshes.push(g);
+  g.position.set(x,y,z);g.userData={index:i,glow,flare,core};world.add(g);starMeshes.push(g);
 };
-planetSpecs.forEach(makePlanet);
+starSpecs.forEach(makeStar);
+
+// A Milky Way-like diagonal band, inspired by the supplied night-sky reference.
+const milkyGeo=new THREE.BufferGeometry(),milkyPos=[],milkyColor=[];
+for(let i=0;i<5200;i++){
+  const t=(Math.random()-.5)*92;
+  const spread=(Math.random()+Math.random()+Math.random()-1.5)*3.7;
+  const depth=(Math.random()-.5)*44-42;
+  const angle=-.22;
+  milkyPos.push(t, t*angle+spread, depth);
+  const warm=Math.random();
+  milkyColor.push(.58+warm*.35,.62+warm*.19,.82+Math.random()*.18);
+}
+milkyGeo.setAttribute('position',new THREE.Float32BufferAttribute(milkyPos,3));
+milkyGeo.setAttribute('color',new THREE.Float32BufferAttribute(milkyColor,3));
+const milkyWay=new THREE.Points(milkyGeo,new THREE.PointsMaterial({size:.075,vertexColors:true,transparent:true,opacity:.7,depthWrite:false}));
+world.add(milkyWay);
+
 
 const mascot=new THREE.Group();scene.add(mascot);
 const silver=new THREE.MeshStandardMaterial({color:0xbac9dc,metalness:.82,roughness:.26});
@@ -96,7 +123,7 @@ const halo=new THREE.PointLight(0x3f9bff,7,12);mascot.add(halo);halo.position.se
 const guideOrbit=new THREE.Mesh(new THREE.TorusGeometry(1.4,.012,8,80),new THREE.MeshBasicMaterial({color:0x64aaff,transparent:true,opacity:.55}));guideOrbit.rotation.x=1.2;guideOrbit.position.y=-.5;mascot.add(guideOrbit);
 
 const raycaster=new THREE.Raycaster(), pointer=new THREE.Vector2();
-let activePlanet=0, scrollP=0, targetScroll=0, pointerX=0, pointerY=0, lastTouch=0;
+let activeStar=0, scrollP=0, pointerX=0, pointerY=0;
 const lines=[
  'Salam penjelajah. Ikuti cahaya biru untuk menemukan kisah Credence.',
  'Setiap perjalanan dimulai dengan ilmu dan rasa ingin tahu.',
@@ -111,14 +138,14 @@ const lines=[
  'Satu angkatan, satu perjuangan, banyak jalan kebaikan.'
 ];
 const lineEl=document.querySelector('#tsiqah-line'), sectorEl=document.querySelector('#galaxy-sector'), progressEl=document.querySelector('#galaxy-progress');
-const list=document.querySelector('#planet-list');
+const list=document.querySelector('#star-list');
 const events=window.CREDENCE_ACARA||[];
-const listSpecs=events.length?events:planetSpecs;
+const listSpecs=events.length?events:starSpecs;
 listSpecs.forEach((a,i)=>{
- const b=document.createElement('button');b.className='planet-stop';b.type='button';
- b.innerHTML='<span class="planet-dot"></span><span><strong></strong><small></small></span>';
- b.querySelector('strong').textContent=(i+1).toString().padStart(2,'0')+' · '+(a.n||planetSpecs[i%planetSpecs.length].name);
- b.querySelector('small').textContent=a.d||planetSpecs[i%planetSpecs.length].desc;
+ const b=document.createElement('button');b.className='star-stop';b.type='button';
+ b.innerHTML='<span class="star-dot" aria-hidden="true">✦</span><span><strong></strong><small></small></span>';
+ b.querySelector('strong').textContent=(i+1).toString().padStart(2,'0')+' · '+(a.n||starSpecs[i%starSpecs.length].name);
+ b.querySelector('small').textContent=a.d||starSpecs[i%starSpecs.length].desc;
  b.addEventListener('click',()=>{if(window.CREDENCE_OPEN_ACTIVITY)window.CREDENCE_OPEN_ACTIVITY(i);});
  list.appendChild(b);
 });
@@ -130,27 +157,28 @@ const updateJourney=()=>{
  camera.position.y=Math.sin(scrollP*Math.PI*2)*1.1;
  camera.position.x=Math.sin(scrollP*Math.PI*3)*.8;
  camera.lookAt(Math.sin(scrollP*Math.PI*2)*.35,0,camera.position.z-18);
- const n=Math.min(planetSpecs.length-1,Math.floor(scrollP*planetSpecs.length));
- if(n!==activePlanet){activePlanet=n;const eventName=(events[n]&&events[n].n)||planetSpecs[n].name;lineEl.textContent='Di hadapanmu: '+eventName+'. '+(lines[n]||lines[0]);sectorEl.textContent=String(n+1).padStart(2,'0');}
+ const n=Math.min(starSpecs.length-1,Math.floor(scrollP*starSpecs.length));
+ if(n!==activeStar){activeStar=n;const eventName=(events[n]&&events[n].n)||starSpecs[n].name;lineEl.textContent='Di hadapanmu: '+eventName+'. '+(lines[n]||lines[0]);sectorEl.textContent=String(n+1).padStart(2,'0');}
  progressEl.textContent=String(Math.round(scrollP*100)).padStart(2,'0');
 };
 const clock=new THREE.Clock();
 const resize=()=>{const w=section.clientWidth,h=section.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
 window.addEventListener('resize',resize);
 window.addEventListener('scroll',updateJourney,{passive:true});
-canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointerX=(e.clientX-r.left)/r.width-.5;pointerY=(e.clientY-r.top)/r.height-.5;pointer.set(pointerX*2,-pointerY*2);raycaster.setFromCamera(pointer,camera);canvas.style.cursor=raycaster.intersectObjects(planetMeshes,true).length?'pointer':'grab';});
+canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointerX=(e.clientX-r.left)/r.width-.5;pointerY=(e.clientY-r.top)/r.height-.5;pointer.set(pointerX*2,-pointerY*2);raycaster.setFromCamera(pointer,camera);canvas.style.cursor=raycaster.intersectObjects(starMeshes,true).length?'pointer':'grab';});
 canvas.addEventListener('pointerleave',()=>{canvas.style.cursor='default';});
 canvas.addEventListener('click',e=>{
  const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;
  raycaster.setFromCamera(pointer,camera);
- const hits=raycaster.intersectObjects(planetMeshes,true);
+ const hits=raycaster.intersectObjects(starMeshes,true);
  if(hits.length){let o=hits[0].object;while(o.parent&&o.userData.index===undefined)o=o.parent;const i=o.userData.index;if(Number.isInteger(i)&&window.CREDENCE_OPEN_ACTIVITY)window.CREDENCE_OPEN_ACTIVITY(i);}
 });
 const tick=()=>{
  requestAnimationFrame(tick);
  const dt=Math.min(clock.getDelta(),.04), elapsed=clock.elapsedTime;
  stars.rotation.y+=dt*.0012;dust.rotation.z+=dt*.0008;
- planetMeshes.forEach((p,i)=>{p.userData.core.rotation.y+=dt*(.08+i*.006);p.userData.ring.rotation.z+=dt*.018;});
+ starMeshes.forEach((s,i)=>{const pulse=1+Math.sin(elapsed*1.8+i*1.3)*.12;s.userData.glow.scale.setScalar(1.35*pulse);s.userData.flare.material.opacity=.42+Math.sin(elapsed*2+i)*.28;s.rotation.z=Math.sin(elapsed*.3+i)*.12;});
+ milkyWay.rotation.z=Math.sin(elapsed*.035)*.025;
  mascot.position.set(camera.position.x-3.25+pointerX*.22,camera.position.y-1.55-pointerY*.16,camera.position.z-7.5);
  mascot.rotation.y=Math.sin(elapsed*.55)*.09+pointerX*.12;
  mascot.position.y+=prefersReduced?0:Math.sin(elapsed*1.25)*.12;
