@@ -165,3 +165,26 @@ a.go:hover{background:var(--led);color:var(--bg)}.go.off{opacity:.4;border-style
  .ev .no{display:none}.ev .card{grid-template-columns:1fr}.ev:nth-child(even) .card{border-radius:var(--leaf)}
  .jr{flex-wrap:wrap;border-radius:60px 24px 24px 60px}.jt{flex:1 1 55%}.gal{grid-template-columns:repeat(2,1fr)}.nv{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.bar i{width:100%}}
+
+/* Cosmic loading screen with Tsiqah */
+.loader{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,rgba(20,66,132,.58),transparent 38%),radial-gradient(ellipse at 50% 110%,#0b1e48 0,transparent 58%),#020713}
+.loader::before,.loader::after{content:"";position:absolute;z-index:-1;width:min(74vw,620px);aspect-ratio:1;border:1px solid rgba(112,174,255,.14);border-radius:50%;box-shadow:0 0 60px rgba(47,133,255,.08),inset 0 0 50px rgba(47,133,255,.06);animation:loaderOrbit 24s linear infinite}
+.loader::after{width:min(94vw,790px);border-style:dashed;animation-duration:42s;animation-direction:reverse}
+@keyframes loaderOrbit{to{transform:rotate(360deg)}}
+.loader-mascot{width:clamp(105px,20vw,150px);margin:0 auto 2px;filter:drop-shadow(0 0 22px rgba(51,145,255,.38));animation:mascotFloat 4s ease-in-out infinite}
+.loader-mascot svg{width:100%;height:auto;overflow:visible}
+@keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.loader-kicker{font:.58rem var(--serif);letter-spacing:.42em;color:var(--led2);opacity:.8}
+.loader h2{letter-spacing:.2em;font-size:clamp(1.15rem,3.5vw,1.65rem)}
+.loader .ar{font-size:1.8rem;margin-top:-5px}
+.loader-guide{max-width:320px;padding:0 18px;color:#aabbd8;font-size:1.05rem;line-height:1.35}
+.loader .bar{height:3px;margin-top:10px;background:rgba(129,174,235,.16)}
+.loader .bar i{animation:ld 4s cubic-bezier(.45,.05,.25,1) forwards}
+.loader-meta{width:min(260px,70vw);display:flex;justify-content:space-between;align-items:center;margin-top:-5px}
+.loader-meta small{font:.55rem var(--serif);letter-spacing:.12em;color:#91a8ca;text-transform:uppercase}
+.loader-meta strong{font:.65rem var(--serif);color:#dcecff;letter-spacing:.08em}
+.loader-audio-hint{font-size:.62rem;letter-spacing:.04em;color:#7f94b8;text-transform:none}
+.loader.out{pointer-events:none}
+.music::after{content:"";position:absolute;inset:-5px;border:1px solid rgba(125,184,255,.2);border-radius:50%;animation:musicHalo 3s ease-out infinite;pointer-events:none}
+@keyframes musicHalo{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.45);opacity:0}}
+@media(prefers-reduced-motion:reduce){.loader::before,.loader::after,.loader-mascot,.music::after{animation:none!important}}
