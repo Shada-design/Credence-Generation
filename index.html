@@ -44,6 +44,7 @@
 <header class="nav">
   <a class="brand" href="#top"><img src="assets/logo.png" alt=""><span>Credence</span></a>
   <nav>
+    <a href="#galaxy">Galaxy Journey</a>
     <a href="#falsafah">Falsafah</a>
     <a href="#kegiatan">Kegiatan</a>
     <a href="#jadwal">Jadwal</a>
@@ -62,6 +63,21 @@
     <p class="lead">Generasi yang menjadikan kepercayaan sebagai fondasi — kuat, amanah, dan berintegritas.</p>
     <div class="count" id="count" aria-live="polite"></div>
     <a class="btn" href="#kegiatan">Telusuri Rangkaian Kegiatan</a>
+  </section>
+
+  <section id="galaxy" class="galaxy-journey" aria-label="Eksplorasi galaksi Credence">
+    <canvas id="galaxy-canvas" aria-label="Galaksi 3D interaktif Credence Generation"></canvas>
+    <div class="galaxy-vignette"></div>
+    <div class="galaxy-head">
+      <span class="galaxy-kicker">THE CREDENCE ODYSSEY</span>
+      <h2>Jelajahi <em>Perjalanan</em></h2>
+      <p>Ikuti orbit bersama Tsiqah. Setiap planet menyimpan satu bagian dari perjalanan kami.</p>
+    </div>
+    <div class="tsiqah-caption"><span class="signal"></span><div><b>TSIQAH</b><small>Pemandu ekspedisi</small><p id="tsiqah-line">Salam penjelajah. Ikuti cahaya biru untuk menemukan kisah Credence.</p></div></div>
+    <div class="galaxy-hud"><span>SEKTOR <b id="galaxy-sector">01</b></span><span>SCROLL UNTUK MENJELAJAH</span><span><b id="galaxy-progress">00</b>%</span></div>
+    <div class="planet-list" id="planet-list" aria-label="Daftar planet kegiatan"></div>
+    <a class="galaxy-exit" href="#falsafah">Lanjutkan perjalanan <span>↓</span></a>
+    <noscript><p class="galaxy-fallback">Eksplorasi 3D memerlukan JavaScript. Seluruh informasi tetap tersedia pada bagian kegiatan dan jadwal di bawah.</p></noscript>
   </section>
 
   <section id="falsafah" class="sec">
@@ -119,5 +135,6 @@
 <div class="lightbox" id="lb" aria-hidden="true"><img alt=""><p></p></div>
 
 <script src="script.js"></script>
+<script type="module" src="galaxy.js"></script>
 </body>
 </html>
