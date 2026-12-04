@@ -49,6 +49,7 @@ const planetSpecs = [
   {name:'Khitobah Imamah',color:0x5bc7ff,desc:'Melatih kepemimpinan dan komunikasi.'},
   {name:'Taftis Kutub',color:0x91a9d9,desc:'Menjaga ketelitian dalam tradisi keilmuan.'},
   {name:'Amaliyah Tadris',color:0x428dff,desc:'Mengamalkan ilmu melalui praktik mengajar.'},
+  {name:'Ujian Lisan',color:0x75a7ed,desc:'Mengukur pemahaman dan komunikasi lisan.'},
   {name:'Ujian Gelombang 2',color:0x6b7be9,desc:'Evaluasi menyeluruh materi KMI.'},
   {name:'Rihlah Iqtishadiyah',color:0x39b8d9,desc:'Menjelajahi inovasi, teknologi, dan ekonomi.'},
   {name:'Yudisium Kelulusan',color:0xa6baff,desc:'Penetapan hasil akhir pendidikan.'},
@@ -65,7 +66,7 @@ const makePlanet=(spec,i)=>{
   const ring=new THREE.Mesh(new THREE.TorusGeometry(1.14,.018,8,100),new THREE.MeshBasicMaterial({color:0x9ccaff,transparent:true,opacity:.62}));ring.rotation.x=1.18+(i%3)*.18;ring.rotation.y=.22;ring.scale.set(1.45,.7,1);g.add(ring);
   const moon=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),new THREE.MeshStandardMaterial({color:0xd9eaff,emissive:0x285d9e,emissiveIntensity:.4}));moon.position.set(1.28,.52,.12);g.add(moon);
   const halo=new THREE.PointLight(spec.color,3.4,5);halo.position.set(0,0,0);g.add(halo);
-  const z=-7-i*5.1, x=(i%2===0?-1:1)*(1.8+(i%3)*.75), y=Math.sin(i*1.7)*1.25;
+  const z=-7-i*4.65, x=(i%2===0?-1:1)*(1.8+(i%3)*.75), y=Math.sin(i*1.7)*1.25;
   g.position.set(x,y,z);g.userData={index:i,ring,core};world.add(g);planetMeshes.push(g);
 };
 planetSpecs.forEach(makePlanet);
@@ -102,6 +103,7 @@ const lines=[
  'Kepercayaan dibangun dari ketekunan, bukan sekadar kata-kata.',
  'Terus bergerak. Setiap tantangan membentuk karakter.',
  'Ilmu menjadi bermakna ketika diamalkan.',
+ 'Keberanian menyampaikan ilmu tumbuh melalui latihan.',
  'Ketelitian adalah bagian dari amanah keilmuan.',
  'Perjalanan ini menyiapkan kita untuk memberi manfaat.',
  'Pandanglah masa depan dengan wawasan yang luas.',
@@ -124,9 +126,9 @@ const updateJourney=()=>{
  const r=section.getBoundingClientRect(), max=Math.max(1,section.offsetHeight-innerHeight);
  scrollP=THREE.MathUtils.clamp(-r.top/max,0,1);
  const travel=scrollP*55;
- camera.position.z=THREE.MathUtils.damp(camera.position.z,17-travel,4,clock.getDelta());
- camera.position.y=THREE.MathUtils.damp(camera.position.y,Math.sin(scrollP*Math.PI*2)*1.1,3,clock.getDelta());
- camera.position.x=THREE.MathUtils.damp(camera.position.x,Math.sin(scrollP*Math.PI*3)*.8,3,clock.getDelta());
+ camera.position.z=17-travel;
+ camera.position.y=Math.sin(scrollP*Math.PI*2)*1.1;
+ camera.position.x=Math.sin(scrollP*Math.PI*3)*.8;
  camera.lookAt(Math.sin(scrollP*Math.PI*2)*.35,0,camera.position.z-18);
  const n=Math.min(planetSpecs.length-1,Math.floor(scrollP*planetSpecs.length));
  if(n!==activePlanet){activePlanet=n;lineEl.textContent=lines[n]||lines[0];sectorEl.textContent=String(n+1).padStart(2,'0');}
@@ -156,3 +158,15 @@ const tick=()=>{
 };
 if(!prefersReduced) tick(); else { renderer.render(scene,camera); window.addEventListener('scroll',()=>renderer.render(scene,camera),{passive:true}); }
 updateJourney();
+
+
+/* Keep Tsiqah present as a guide across the complete site */
+const guide=document.querySelector('#tsiqah-guide');
+if(guide){
+ const guideLine=document.querySelector('#tsiqah-global-line');
+ const guideCopy={top:'Selamat datang, penjelajah. Mari temukan perjalanan Credence.',galaxy:'Ikuti orbit dan pilih planet untuk membuka kisah setiap kegiatan.',falsafah:'Fondasi Credence adalah ilmu, akhlak, dan amanah.',kegiatan:'Setiap kegiatan adalah satu tahap pembentukan karakter.',jadwal:'Perhatikan lintasan waktu. Setiap tahap memiliki perannya.',personalia:'Di balik perjalanan ini ada orang-orang yang memegang amanah.'};
+ const sections=['top','galaxy','falsafah','kegiatan','jadwal','personalia'].map(id=>document.getElementById(id)).filter(Boolean);
+ const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(visible&&guideLine)guideLine.textContent=guideCopy[visible.target.id]||guideCopy.top;},{threshold:[.15,.35,.6]});
+ sections.forEach(s=>observer.observe(s));
+ guide.querySelector('button').addEventListener('click',()=>guide.classList.toggle('collapsed'));
+}
