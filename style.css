@@ -188,3 +188,34 @@ a.go:hover{background:var(--led);color:var(--bg)}.go.off{opacity:.4;border-style
 .music::after{content:"";position:absolute;inset:-5px;border:1px solid rgba(125,184,255,.2);border-radius:50%;animation:musicHalo 3s ease-out infinite;pointer-events:none}
 @keyframes musicHalo{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.45);opacity:0}}
 @media(prefers-reduced-motion:reduce){.loader::before,.loader::after,.loader-mascot,.music::after{animation:none!important}}
+
+/* === IMMERSIVE CREDENCE GALAXY JOURNEY === */
+.galaxy-journey{position:relative;isolation:isolate;min-height:150vh;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(16,55,112,.25),transparent 58%),#020611;border-top:1px solid rgba(93,157,255,.15);border-bottom:1px solid rgba(93,157,255,.15)}
+#galaxy-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-2}
+.galaxy-vignette{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#020611 0%,transparent 18%,transparent 78%,#030818 100%),radial-gradient(ellipse at center,transparent 25%,rgba(0,3,12,.5) 100%)}
+.galaxy-head{position:sticky;top:105px;z-index:2;text-align:center;padding:42px 20px 0;pointer-events:none}
+.galaxy-kicker{font: .65rem var(--serif);letter-spacing:.42em;color:var(--led2)}
+.galaxy-head h2{font-size:clamp(2rem,6vw,4rem);letter-spacing:.1em;margin:8px 0;background:linear-gradient(#fff,#9cc2ff);color:transparent;background-clip:text}
+.galaxy-head h2 em{font-style:normal;color:#8bbaff}
+.galaxy-head p{max-width:520px;margin:auto;color:#a6b8d6;font-size:1.1rem}
+.tsiqah-caption{position:sticky;top:calc(100vh - 160px);z-index:3;display:flex;gap:12px;align-items:center;width:min(340px,calc(100% - 32px));margin:0 22px 0 auto;padding:14px 18px;border:1px solid rgba(110,169,255,.32);border-radius:18px 18px 4px 18px;background:rgba(4,13,33,.76);backdrop-filter:blur(14px);box-shadow:0 10px 50px rgba(0,0,0,.25);pointer-events:none}
+.tsiqah-caption .signal{width:9px;height:9px;flex:none;border-radius:50%;background:#58b8ff;box-shadow:0 0 14px #58b8ff;animation:signalPulse 1.8s infinite}
+.tsiqah-caption b{display:block;font: .75rem var(--serif);letter-spacing:.2em;color:#dceaff}
+.tsiqah-caption small{display:block;font: .56rem var(--serif);letter-spacing:.14em;color:#6faeff;text-transform:uppercase}
+.tsiqah-caption p{font-size:.9rem;line-height:1.3;color:#b4c5e0;margin-top:5px}
+@keyframes signalPulse{50%{opacity:.35;transform:scale(.7)}}
+.galaxy-hud{position:sticky;top:calc(100vh - 54px);z-index:3;display:flex;justify-content:space-between;gap:8px;padding:10px clamp(14px,4vw,50px);font:.58rem var(--serif);letter-spacing:.18em;color:#7896c0;pointer-events:none}
+.galaxy-hud b{color:#d9eaff}
+.planet-list{position:relative;z-index:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1000px;margin:110vh auto 0;padding:0 20px 100px}
+.planet-stop{display:flex;align-items:center;gap:12px;min-height:74px;padding:12px 15px;text-align:left;border:1px solid rgba(100,157,241,.23);border-radius:14px;background:rgba(4,14,34,.78);color:#eaf1ff;backdrop-filter:blur(12px);cursor:pointer;transition:transform .25s,border-color .25s,background .25s}
+.planet-stop:hover,.planet-stop:focus-visible{transform:translateY(-4px);border-color:#6eaeff;background:rgba(12,35,74,.92)}
+.planet-stop .planet-dot{width:27px;height:27px;flex:none;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff,#5aabff 22%,#123a82 65%,#06132c);box-shadow:0 0 18px rgba(70,145,255,.65)}
+.planet-stop strong{display:block;font: .66rem var(--serif);letter-spacing:.08em}
+.planet-stop small{display:block;color:#90a9ce;font-size:.82rem;line-height:1.2;margin-top:3px}
+.galaxy-exit{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font:.65rem var(--serif);letter-spacing:.18em;text-transform:uppercase;color:#8ebdff;white-space:nowrap}
+.galaxy-exit span{display:inline-block;margin-left:8px;animation:exitBob 1.6s infinite}
+@keyframes exitBob{50%{transform:translateY(5px)}}
+.galaxy-fallback{position:relative;z-index:2;text-align:center;padding:30px;color:#dceaff}
+@media(max-width:720px){.galaxy-journey{min-height:170vh}.galaxy-head{top:85px;padding-top:26px}.galaxy-head p{font-size:.98rem}.tsiqah-caption{top:calc(100vh - 148px);margin-right:12px;width:min(290px,calc(100% - 24px));padding:10px 13px}.tsiqah-caption p{font-size:.8rem}.galaxy-hud{top:calc(100vh - 45px);font-size:.48rem}.planet-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:110vh;padding:0 12px 90px}.planet-stop{min-height:64px;padding:9px}.planet-stop strong{font-size:.56rem}.planet-stop small{font-size:.72rem}}
+@media(max-width:420px){.planet-list{grid-template-columns:1fr 1fr}.planet-stop .planet-dot{width:21px;height:21px}.galaxy-hud{letter-spacing:.08em}}
+@media(prefers-reduced-motion:reduce){.signal,.galaxy-exit span{animation:none!important}}
