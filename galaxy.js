@@ -193,7 +193,7 @@ updateJourney();
 const guide=document.querySelector('#tsiqah-guide');
 if(guide){
  const guideLine=document.querySelector('#tsiqah-global-line');
- const guideCopy={top:'Selamat datang, penjelajah. Mari temukan perjalanan Credence.',galaxy:'Ikuti orbit dan pilih planet untuk membuka kisah setiap kegiatan.',falsafah:'Fondasi Credence adalah ilmu, akhlak, dan amanah.',kegiatan:'Setiap kegiatan adalah satu tahap pembentukan karakter.',jadwal:'Perhatikan lintasan waktu. Setiap tahap memiliki perannya.',personalia:'Di balik perjalanan ini ada orang-orang yang memegang amanah.'};
+ const guideCopy={top:'Selamat datang, penjelajah. Mari temukan perjalanan Credence.',galaxy:'Ikuti cahaya bintang untuk membuka kisah setiap kegiatan.',falsafah:'Fondasi Credence adalah ilmu, akhlak, dan amanah.',kegiatan:'Setiap kegiatan adalah satu tahap pembentukan karakter.',jadwal:'Perhatikan lintasan waktu. Setiap tahap memiliki perannya.',personalia:'Di balik perjalanan ini ada orang-orang yang memegang amanah.'};
  const sections=['top','galaxy','falsafah','kegiatan','jadwal','personalia'].map(id=>document.getElementById(id)).filter(Boolean);
  const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(visible&&guideLine)guideLine.textContent=guideCopy[visible.target.id]||guideCopy.top;},{threshold:[.15,.35,.6]});
  sections.forEach(s=>observer.observe(s));
