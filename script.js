@@ -313,3 +313,8 @@ $('#music').onclick = () => {
   requestAnimationFrame(f);
 })();
 document.querySelectorAll('.rv:not(.in)').forEach(x => io.observe(x));
+
+
+/* Bridge for the 3D galaxy module */
+window.CREDENCE_ACARA = ACARA;
+window.CREDENCE_OPEN_ACTIVITY = (index) => { const a = ACARA[index]; if (a) openModal(a, index); };
