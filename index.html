@@ -13,9 +13,32 @@
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="glow" id="glow"></div>
-<div class="loader" id="loader"><div class="emblem"><i class="orbit o1"></i><i class="orbit o2"></i><img src="assets/logo.png" alt=""></div>
-  <p class="ar" lang="ar" dir="rtl">جِيلُ الثِّقَة</p><h2>Credence Generation</h2><div class="bar"><i></i></div><small>Memuat amanah…</small></div>
-<button class="music" id="music" aria-label="Putar atau jeda musik" title="Musik"><span></span><span></span><span></span><span></span></button>
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="loader-mascot" aria-hidden="true">
+    <svg viewBox="0 0 180 210">
+      <defs><linearGradient id="armor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#9eacc5"/><stop offset="1" stop-color="#52647f"/></linearGradient><linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9deaff"/><stop offset="1" stop-color="#187dff"/></linearGradient><filter id="shine"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+      <ellipse cx="90" cy="198" rx="47" ry="7" fill="#398dff" opacity=".28"/>
+      <path d="M48 72 34 29 64 49 77 13 96 46 128 20 122 69" fill="url(#armor)" stroke="#dcecff" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M43 70 Q90 39 137 70 L128 127 Q90 155 52 127Z" fill="url(#armor)" stroke="#e4efff" stroke-width="3"/>
+      <path d="M54 84 Q90 60 126 84 L120 112 Q90 132 60 112Z" fill="#07152d" stroke="#6d9dd8" stroke-width="2"/>
+      <path d="M63 94 83 88 79 105 62 108Z M117 94 97 88 101 105 118 108Z" fill="url(#blue)" filter="url(#shine)"/>
+      <path d="M90 58 101 76 90 88 79 76Z" fill="url(#blue)" stroke="#e6f8ff" stroke-width="2"/>
+      <path d="M48 130 Q90 148 132 130 L145 171 120 183 105 157 75 157 60 183 35 171Z" fill="url(#armor)" stroke="#cfe1fa" stroke-width="3"/>
+      <path d="M53 143 Q90 162 127 143" fill="none" stroke="#187dff" stroke-width="4"/>
+      <path d="M60 171 46 196 70 199 82 168 M120 171 134 196 110 199 98 168" fill="url(#armor)" stroke="#dcecff" stroke-width="3"/>
+      <path d="M74 129 90 141 106 129" fill="none" stroke="#238dff" stroke-width="3"/>
+      <path d="M132 127 Q157 136 151 164" fill="none" stroke="#dcecff" stroke-width="7" stroke-linecap="round"/>
+      <path d="M133 128 Q157 140 151 164" fill="none" stroke="#278dff" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <p class="loader-kicker">A JOURNEY OF TRUST</p><p class="ar" lang="ar" dir="rtl">جِيلُ الثِّقَة</p>
+  <h2>Credence Generation</h2>
+  <p class="loader-guide">Tsiqah sedang menyiapkan perjalananmu melintasi galaksi.</p>
+  <div class="bar" aria-label="Memuat website"><i></i></div>
+  <div class="loader-meta"><small>Menyiapkan bintang dan koordinat</small><strong id="load-percent">0%</strong></div>
+  <small class="loader-audio-hint">Musik ambient tersedia melalui tombol musik setelah masuk.</small>
+</div>
+<button class="music" id="music" aria-label="Putar musik ambient yang menenangkan" title="Putar musik ambient"><span></span><span></span><span></span><span></span></button>
 <div class="toast" id="toast" role="status"></div>
 
 <header class="nav">
